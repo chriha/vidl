@@ -43,5 +43,19 @@
       "Bash(glab mr update * --ready*)",
       "Bash(glab mr update --ready*)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor|Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "harness-credential-guard --always",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
